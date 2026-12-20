@@ -1,0 +1,276 @@
+@import "tailwindcss";
+
+@theme {
+  /* Deep emerald / jade */
+  --color-jade-950: #03120e;
+  --color-jade-900: #061f18;
+  --color-jade-850: #08291f;
+  --color-jade-800: #0c3628;
+  --color-jade-700: #124c3a;
+  --color-jade-600: #19664e;
+
+  /* Champagne gold */
+  --color-gold-100: #fdf6e6;
+  --color-gold-200: #f3e3c1;
+  --color-gold-300: #e5cda2;
+  --color-gold-400: #d2b27c;
+  --color-gold-500: #bf9a5c;
+  --color-gold-600: #9d7a44;
+  --color-gold-700: #77592f;
+
+  /* Ivory & sand */
+  --color-ivory: #f8f2e4;
+  --color-ivory-dim: #ece1cb;
+  --color-sand: #d8c6a6;
+
+  --font-display: "Cinzel", "Cormorant Garamond", "Times New Roman", serif;
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-script: "Parisienne", "Cormorant Garamond", cursive;
+  --font-arabic: "Amiri", "Cormorant Garamond", "Times New Roman", serif;
+  --font-arabic-display: "Aref Ruqaa", "Amiri", serif;
+
+  --shadow-luxe: 0 34px 90px -32px rgba(0, 0, 0, 0.75);
+  --shadow-card: 0 24px 60px -34px rgba(6, 32, 25, 0.55);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--color-jade-950);
+    color: var(--color-ivory);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--color-gold-400);
+    color: var(--color-jade-950);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold-300);
+    outline-offset: 3px;
+  }
+}
+
+@media (min-width: 768px) {
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #03120e;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(#77592f, #d2b27c);
+    border-radius: 999px;
+    border: 2px solid #03120e;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Champagne gold text                                                */
+/* ------------------------------------------------------------------ */
+.gold-text {
+  background-image: linear-gradient(
+    100deg,
+    #b08a4f 0%,
+    #e9d4a6 20%,
+    #fff8e8 40%,
+    #dfc08a 58%,
+    #a67f45 78%,
+    #d8b97f 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: goldSweep 14s ease-in-out infinite;
+}
+
+@keyframes goldSweep {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Moorish geometric backdrops                                        */
+/* ------------------------------------------------------------------ */
+.arabesque {
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='96'%20height='96'%20viewBox='0%200%2096%2096'%3E%3Cg%20fill='none'%20stroke='%23d2b27c'%20stroke-opacity='.22'%20stroke-width='.9'%3E%3Cpath%20d='M48%206L62%2034L90%2048L62%2062L48%2090L34%2062L6%2048L34%2034Z'/%3E%3Cpath%20d='M48%2022L74%2048L48%2074L22%2048Z'/%3E%3Ccircle%20cx='48'%20cy='48'%20r='5'/%3E%3Ccircle%20cx='0'%20cy='0'%20r='12'/%3E%3Ccircle%20cx='96'%20cy='0'%20r='12'/%3E%3Ccircle%20cx='0'%20cy='96'%20r='12'/%3E%3Ccircle%20cx='96'%20cy='96'%20r='12'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 96px 96px;
+  background-position: center;
+}
+
+.arabesque-ivory {
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='96'%20height='96'%20viewBox='0%200%2096%2096'%3E%3Cg%20fill='none'%20stroke='%239d7a44'%20stroke-opacity='.16'%20stroke-width='.9'%3E%3Cpath%20d='M48%206L62%2034L90%2048L62%2062L48%2090L34%2062L6%2048L34%2034Z'/%3E%3Cpath%20d='M48%2022L74%2048L48%2074L22%2048Z'/%3E%3Ccircle%20cx='48'%20cy='48'%20r='5'/%3E%3Ccircle%20cx='0'%20cy='0'%20r='12'/%3E%3Ccircle%20cx='96'%20cy='0'%20r='12'/%3E%3Ccircle%20cx='0'%20cy='96'%20r='12'/%3E%3Ccircle%20cx='96'%20cy='96'%20r='12'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 96px 96px;
+  background-position: center;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Decorative motion                                                  */
+/* ------------------------------------------------------------------ */
+@keyframes drift {
+  0% {
+    transform: translate3d(0, 10px, 0) scale(0.7);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.75;
+  }
+  80% {
+    opacity: 0.3;
+  }
+  100% {
+    transform: translate3d(22px, -120px, 0) scale(1.2);
+    opacity: 0;
+  }
+}
+
+.anim-drift {
+  animation-name: drift;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+}
+
+@keyframes floatY {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+.anim-float {
+  animation: floatY 6s ease-in-out infinite;
+}
+
+@keyframes spinSlow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.anim-spin-slow {
+  animation: spinSlow 48s linear infinite;
+}
+
+@keyframes glowPulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 0 rgba(210, 178, 124, 0.4),
+      0 22px 60px -20px rgba(210, 178, 124, 0.7);
+  }
+  50% {
+    box-shadow:
+      0 0 0 16px rgba(210, 178, 124, 0),
+      0 22px 70px -14px rgba(210, 178, 124, 0.9);
+  }
+}
+
+.anim-glow {
+  animation: glowPulse 3.8s ease-in-out infinite;
+}
+
+@keyframes shine {
+  0%,
+  55% {
+    transform: translateX(-130%) skewX(-12deg);
+  }
+  85%,
+  100% {
+    transform: translateX(130%) skewX(-12deg);
+  }
+}
+
+.shine::after {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  background: linear-gradient(
+    100deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 62%
+  );
+  animation: shine 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Reduced motion                                                     */
+/* ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Arabic typography                                                  */
+/* ------------------------------------------------------------------ */
+[lang="ar"] * {
+  letter-spacing: 0 !important;
+}
+
+[lang="ar"] .font-display {
+  font-family: var(--font-arabic);
+  line-height: 1.7;
+}
+
+[lang="ar"] h1.font-display,
+[lang="ar"] h2.font-display,
+[lang="ar"] h3.font-display {
+  font-family: var(--font-arabic-display);
+  line-height: 1.6;
+}
+
+[lang="ar"] .font-script {
+  font-family: var(--font-arabic-display);
+  line-height: 1.6;
+}
+
+[lang="ar"] .font-serif {
+  font-family: var(--font-arabic);
+}
+
+[lang="ar"] p {
+  line-height: 1.95;
+}
+
+[lang="ar"] .gold-text {
+  line-height: 1.55;
+}
